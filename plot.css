@@ -1,0 +1,39 @@
+.pph{font:400 clamp(28px,3.4vw,48px)/1.2 Marcellus,serif;margin:7vh 0 18px}
+.pp{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:28px;align-items:center;background:#fffaf2;border:1px solid var(--sand);border-radius:22px;padding:16px}
+.pp svg{display:block;width:100%;height:min(66vh,520px);font:600 17px Figtree,sans-serif;text-anchor:middle;fill:var(--ink)}
+.pp svg rect,.pp svg text{transition:x .9s cubic-bezier(.7,0,.2,1),y .9s cubic-bezier(.7,0,.2,1),width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1),translate .9s cubic-bezier(.7,0,.2,1)}
+.pp .z{cursor:pointer;outline:none}.pp .z text{pointer-events:none}
+.pp .z-lawn rect,.pp .z-front rect{fill:#cddcb4}.pp .z-house rect{fill:#d9b98c}.pp .z-porch rect{fill:#e6ddcc}
+.pp .z rect{stroke:transparent;stroke-width:3}
+.pp .z.on rect,.pp .z:focus-visible rect{stroke:#4a2f1d;filter:drop-shadow(0 5px 8px #4a2f1d55)}
+.pp .wall{fill:none;stroke:#2b241c;stroke-width:4;stroke-dasharray:1}
+.pp .wall.go{animation:wall 1.3s ease-out}
+@keyframes wall{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.pp .dim{stroke:var(--soft);fill:none}.pp .road{fill:var(--soft);font-weight:400}
+.pp .cars{pointer-events:none}.pp .cars rect{fill:#4a2f1d}.pp .cars .glass{fill:#e8f0f2}.pp .cars g{opacity:0}
+.pp.in .cars g{animation:drive 1s var(--d) cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
+.pp .side{min-width:0}
+.pp .view{position:relative;height:min(44vh,460px);min-height:220px;overflow:hidden;border-radius:16px;background:#e9e1d3}
+.pp .big{display:block;position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.pp .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pp .ph{animation:drift 7s ease-out both}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+.pp .play{position:absolute;right:12px;top:12px;border:0;border-radius:40px;padding:8px 16px;background:#fffaf2;font:600 13px Figtree,sans-serif;cursor:pointer}
+.pp .bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#ffd58a;transform-origin:0 0;transform:scaleX(0)}
+.pp.playing .bar{animation:fill 4.5s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.pp .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.pp .thumbs button{border:0;background:none;padding:0;font:600 13px/1.3 Figtree,sans-serif;color:var(--soft);cursor:pointer}
+.pp .thumbs img{display:block;width:100%;height:min(9vh,90px);object-fit:cover;border-radius:10px;border:3px solid transparent;margin-bottom:4px;transition:.3s}
+.pp .thumbs [aria-pressed=true]{color:var(--ink)}
+.pp .thumbs [aria-pressed=true] img{border-color:#4a2f1d;transform:translateY(-3px)}
+.pp p{margin:8px 0 0}.pp .pcap{min-height:3.3em}
+.pp .facts b{font:400 30px Marcellus,serif;margin-right:12px}.pp .facts span{font-size:13px;color:var(--soft)}
+.lb{border:0;padding:14px;border-radius:18px;background:#14100c;color:#fffaf2;max-width:min(1100px,94vw);text-align:center}
+.lb::backdrop{background:#14100ce6}
+.lb img{display:block;max-width:100%;max-height:72vh;margin:auto;border-radius:10px}
+.lb p{margin:10px 0}
+.lb button{margin:0 4px;border:0;border-radius:40px;padding:10px 20px;background:#fffaf2;font:600 14px Figtree,sans-serif;cursor:pointer}
+@media(max-width:800px){.pp{grid-template-columns:1fr}.pp .side{order:-1}.pp .view{height:260px}.pp svg{height:380px}.pp .thumbs span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.pp *{transition:none!important;animation:none!important}.pp .cars g{opacity:1}}

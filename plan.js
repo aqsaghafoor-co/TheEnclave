@@ -1,0 +1,23 @@
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T={5:['5 Marla home','3 bedrooms · 1 car','h5'],10:['10 Marla home','4 bedrooms · 2 cars','h10'],20:['1 Kanal home','5 bedrooms · 3 cars','k1'],gate:['Main entrance','One guarded point of arrival.','gate'],masjid:['Masjid','Cream stone and walnut, at the heart of the streets.','mosque'],park:['Central park','Lawns, shaded benches and a pergola.','park']};
+let n=0,s='';
+const lot=(k,x,y,w,h,id)=>{s+=`<g class="lot" tabindex="0" data-k="${k}" data-id="${id}" style="--d:${(n++)*25}ms"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><path d="M${x+w*.2} ${y+h*.55}L${x+w/2} ${y+h*.3}L${x+w*.8} ${y+h*.55}V${y+h*.78}H${x+w*.2}Z"/></g>`};
+for(let r=0;r<2;r++)for(let c=0;c<9;c++)lot(5,50+c*56,60+r*150,50,110,'A-'+(r*9+c+1));
+for(let r=0;r<2;r++)for(let c=0;c<6;c++)lot(10,640+c*86,60+r*150,78,110,'B-'+(r*6+c+1));
+for(let r=0;r<2;r++)for(let c=0;c<4;c++)lot(20,50+c*126,430+r*140,116,120,'C-'+(r*4+c+1));
+const land=(k,shape,x,y,label)=>s+=`<g class="lot land" tabindex="0" data-k="${k}" data-id="" style="--d:${(n++)*25}ms">${shape}<text x="${x}" y="${y}">${label}</text></g>`;
+land('park','<rect x="640" y="430" width="300" height="260" rx="120"/>'+[[690,490],[890,500],[700,630],[870,640],[790,470]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17"/>`).join(''),790,568,'PARK');
+land('masjid','<rect x="970" y="430" width="180" height="260" rx="8"/><path d="M1020 560a40 40 0 0 1 80 0z"/><path d="M1125 560V480"/>',1060,620,'MASJID');
+land('gate','<rect x="530" y="712" width="140" height="36" rx="18"/>',600,736,'GATE');
+$('#map').innerHTML=`<svg viewBox="0 0 1200 760" role="group" aria-label="Concept master plan"><g class="road"><path pathLength="1" d="M600 712V30"/><path pathLength="1" d="M30 380H1170"/><path pathLength="1" d="M30 30H1170V712H30Z"/></g>${s}</svg>`;
+const card=$('#info'),show=g=>{const [t,d,m]=T[g.dataset.k],home=!!+g.dataset.k;
+ card.innerHTML=`<img src="media/${m}.jpg" alt="Concept view: ${t}"><small>${home?'Plot '+g.dataset.id:'Landmark'}</small><h3>${t}</h3><p>${d}</p><a class="btn" href="contact.html${home?'?size='+encodeURIComponent(t.replace(' home','')):''}">${home?'Ask about this size':'Book a visit'}</a>`;
+ $$('.lot').forEach(x=>x.classList.toggle('sel',x===g))};
+$$('.lot').forEach(g=>{g.onmouseenter=g.onfocus=g.onclick=()=>show(g)});show($('.lot'));
+$$('.flt button').forEach(b=>b.onclick=()=>{const f=b.dataset.f;$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $$('.lot').forEach(g=>g.classList.toggle('dim',f!=='all'&&g.dataset.k!==f&&!(f==='land'&&!+g.dataset.k)));
+ const first=$$('.lot').find(g=>!g.classList.contains('dim'));if(first)show(first)});
+$('#tilt').onclick=e=>{const on=$('#map').classList.toggle('iso');e.target.textContent=on?'Flat view':'3D view'};
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('#map').classList.add('go')));
+})();
