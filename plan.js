@@ -12,7 +12,7 @@ land('masjid','<rect x="970" y="430" width="180" height="260" rx="8"/><path d="M
 land('gate','<rect x="530" y="712" width="140" height="36" rx="18"/>',600,736,'GATE');
 $('#map').innerHTML=`<svg viewBox="0 0 1200 760" role="group" aria-label="Concept master plan"><g class="road"><path pathLength="1" d="M600 712V30"/><path pathLength="1" d="M30 380H1170"/><path pathLength="1" d="M30 30H1170V712H30Z"/></g>${s}</svg>`;
 const card=$('#info'),show=g=>{const [t,d,m]=T[g.dataset.k],home=!!+g.dataset.k;
- card.innerHTML=`<img src="media/${m}.jpg" alt="Concept view: ${t}"><small>${home?'Plot '+g.dataset.id:'Landmark'}</small><h3>${t}</h3><p>${d}</p><a class="btn" href="contact.html${home?'?size='+encodeURIComponent(t.replace(' home','')):''}">${home?'Ask about this size':'Book a visit'}</a>`;
+ card.innerHTML=`<img src="media/${m}.webp" alt="Concept view: ${t}"><small>${home?'Plot '+g.dataset.id:'Landmark'}</small><h3>${t}</h3><p>${d}</p><a class="btn" href="contact.html${home?'?size='+encodeURIComponent(t.replace(' home','')):''}">${home?'Ask about this size':'Book a visit'}</a>`;
  $$('.lot').forEach(x=>x.classList.toggle('sel',x===g))};
 $$('.lot').forEach(g=>{g.onmouseenter=g.onfocus=g.onclick=()=>show(g)});show($('.lot'));
 $$('.flt button').forEach(b=>b.onclick=()=>{const f=b.dataset.f;$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));

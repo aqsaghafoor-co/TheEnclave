@@ -14,7 +14,7 @@ $$('.cl article').forEach((a,i)=>{const d=$('div',a);$('p',d).textContent=more[i
 /* one magazine spread instead of repeated rows and cards */
 const rows=$$('section').find(s=>s.textContent.includes('masjid at the heart'));
 if(rows){const d=[['park','Walk','Curving paths, shaded benches and a timber pergola.'],['mosque','Pray','A masjid at the heart of the streets, in cream stone and walnut.'],['park2','Gather','Green corners where neighbours meet.']];
- const n=make('mag',`<h3>Life at The Enclave</h3>${d.map(([m,t,p],i)=>`<figure class="m${i}"><div><img src="media/${m}.jpg" alt="Concept view: ${t}"></div><figcaption><b>${t}</b><span>${p}</span></figcaption></figure>`).join('')}<p>Gated entry — Tree-lined streets — Open lawns — Water, sewerage and street lighting</p>`);
+ const n=make('mag',`<h3>Life at The Enclave</h3>${d.map(([m,t,p],i)=>`<figure class="m${i}"><div><img src="media/${m}.webp" alt="Concept view: ${t}"></div><figcaption><b>${t}</b><span>${p}</span></figcaption></figure>`).join('')}<p>Gated entry — Tree-lined streets — Open lawns — Water, sewerage and street lighting</p>`);
  rows.replaceWith(n);$('.life2')?.remove();
  jobs.push(()=>$$('figure',n).forEach((f,i)=>{const r=f.getBoundingClientRect(),o=(r.top+r.height/2)/innerHeight-.5;$('img',f).style.translate=`0 ${-o*(8+i*3)}%`}))}
 /* room by room: pinned showcase */

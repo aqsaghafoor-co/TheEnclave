@@ -28,14 +28,14 @@ function draw(){const {M,list}=plots(),r=M.w/1264;
  $('#cam svg')?.remove();
  cam.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Concept master plan"><path class="shade${filter==='all'?'':' on'}" d="${shade}"/>${hot}${pins}</svg>`)}
 function show(k,id){sel=id;const [t,d,m]=T[k],home=!!+k;
- card.innerHTML=`<img src="media/${m}.jpg" alt="Concept view: ${t}"><small>${home?'Plot '+id:'Landmark'}</small><h3>${t}</h3><p>${d}</p><a class="btn" href="contact.html${home?'?size='+encodeURIComponent(t.replace(' home','')):''}">${home?'Ask about this size':'Book a visit'}</a>`;
+ card.innerHTML=`<img src="media/${m}.webp" alt="Concept view: ${t}"><small>${home?'Plot '+id:'Landmark'}</small><h3>${t}</h3><p>${d}</p><a class="btn" href="contact.html${home?'?size='+encodeURIComponent(t.replace(' home','')):''}">${home?'Ask about this size':'Book a visit'}</a>`;
  card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap');
  $$('.hot').forEach(g=>g.classList.toggle('sel',g.dataset.id===id))}
 function zoom(id){const {M,list}=plots(),p=list.find(p=>p.id===id);
  if(!p){cam.style.transform='';out.hidden=true;return}
  const [x,y,w,h]=p.b,s=+p.k?2.3:1.7,clamp=v=>Math.min(0,Math.max(100-100*s,v));
  cam.style.transform=`translate(${clamp(50-(x+w/2)/M.w*100*s)}%,${clamp(50-(y+h/2)/M.h*100*s)}%) scale(${s})`;out.hidden=false;tip.hidden=true}
-cam.innerHTML='<img id="day" src="media/mp-day.jpg" alt="Aerial concept view of the colony"><img id="eve" class="off" src="media/mp-eve.jpg" alt=""><img id="iso" class="off" src="media/mp-3d.jpg" alt="">';
+cam.innerHTML='<img id="day" src="media/mp-day.webp" alt="Aerial concept view of the colony"><img id="eve" class="off" src="media/mp-eve.webp" alt=""><img id="iso" class="off" src="media/mp-3d.webp" alt="">';
 function setView(v){view=v;['day','eve','iso'].forEach(n=>$('#'+n).classList.toggle('off',n!==v));
  stage.classList.toggle('iso',v==='iso');$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));zoom(null);draw()}
 cam.addEventListener('click',e=>{const g=e.target.closest('.hot');if(!g)return zoom(null);show(g.dataset.k,g.dataset.id);zoom(sel)});

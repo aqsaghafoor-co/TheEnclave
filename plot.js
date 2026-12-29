@@ -12,7 +12,7 @@ box.innerHTML=`<svg viewBox="90 -12 320 542" role="img">
 const head=document.createElement('h3');head.className='pph';head.textContent='Walk around your plot';sec.querySelector('.pg').after(head,box);land.style.display='none';sec.querySelector('.land~small')?.remove();
 const $=s=>box.querySelector(s),set=(e,o)=>{for(const k in o)e.style[k]=o[k]+'px'};
 const KEYS=Object.keys(INFO),SIZE=[5,10,20];let size=5,zone='house';
-const src=z=>`media/zone-${size}-${z}.jpg`;
+const src=z=>`media/zone-${size}-${z}.webp`;
 const cap=z=>{zone=z;box.querySelectorAll('.z').forEach(g=>g.classList.toggle('on',g.dataset.z===z));
  box.querySelectorAll('.thumbs button').forEach(t=>{t.setAttribute('aria-pressed',t.dataset.z===z);t.firstChild.src=src(t.dataset.z)});
  const im=$('.ph');if(im.getAttribute('src')!==src(z)){const old=im.cloneNode();old.className='old';if(im.getAttribute('src')){im.before(old);setTimeout(()=>old.remove(),900)}

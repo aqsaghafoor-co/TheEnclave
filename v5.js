@@ -1,7 +1,7 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],cl=v=>Math.min(1,Math.max(0,v)),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // new photo if it has been added to media/, otherwise the old one
-const pic=(n,f)=>`<img src="media/${n}.jpg" onerror="this.onerror=null;this.src='media/${f}.jpg'" alt="">`;
+const pic=(n,f)=>`<img src="media/${n}.webp" onerror="this.onerror=null;this.src='media/${f}.webp'" alt="">`;
 const make=(c,h)=>{const e=document.createElement('section');e.className=c;e.innerHTML=h;return e},jobs=[];
 const prog=e=>{const r=e.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))},view=e=>{const r=e.getBoundingClientRect();return cl((innerHeight-r.top)/(innerHeight+r.height))};
 const w=$('#intro .word');
